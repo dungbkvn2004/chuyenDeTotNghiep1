@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Scrollbar đẹp (toàn site) */
+:root {
+    color-scheme: light;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(61, 74, 67, 0.35) transparent;
+}
+
+/* Chromium/WebKit */
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    background-color: rgba(61, 74, 67, 0.30);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(61, 74, 67, 0.45);
+}
+
+@layer components {
+    .listing-sort-details[open] .listing-sort-details-chevron {
+        @apply rotate-180;
+    }
+}
+
+@keyframes admin-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes admin-chart-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@layer utilities {
+    .animate-fade-in-up {
+        animation: admin-fade-up 0.45s ease forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-fade-in-up {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .admin-chart-line {
+        animation: admin-chart-draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+}
+
+@layer components {
+    .admin-select {
+        @apply w-full appearance-none rounded-xl border-0 bg-white px-4 py-2.5 pr-10 text-sm shadow-inner shadow-black/5 ring-1 ring-black/5 transition focus:outline-none focus:ring-2 focus:ring-[#006c4e]/10;
+    }
+    .admin-select--soft {
+        @apply bg-[#f8faf9] ring-1 ring-black/5;
+    }
+    .admin-select-wrap {
+        @apply relative;
+    }
+    .admin-select-chevron {
+        @apply pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#3d4a43]/55;
+    }
+
+    /* Material Symbols sizing helpers (giữ icon đồng đều) */
+    .admin-ms {
+        line-height: 1;
+        display: block;
+    }
+    .admin-ms-20 {
+        font-size: 20px;
+    }
+    .admin-ms-24 {
+        font-size: 24px;
+    }
+    .admin-ms-28 {
+        font-size: 28px;
+    }
+    .admin-ms-96 {
+        font-size: 96px;
+    }
+}
+
+/* Tooltip cho biểu đồ doanh thu (dashboard admin) */
+.admin-chart-tooltip {
+    position: absolute;
+    z-index: 10;
+    min-width: 140px;
+    max-width: 220px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(25, 28, 29, 0.12);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(25, 28, 29, 0.14);
+    pointer-events: none;
+}
+
+.admin-chart-tooltip-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: rgba(61, 74, 67, 0.85);
+    text-transform: uppercase;
+}
+
+.admin-chart-tooltip-value {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #191c1d;
+}
+
+.admin-chart-type-btn.is-active {
+    background: linear-gradient(135deg, #006c4e 0%, #2cbf8b 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 108, 78, 0.25);
+}
+
+.admin-revenue-bar-wrap.js-enhanced .admin-bar-rect {
+    transform: scaleY(0);
+    transform-origin: center bottom;
+    filter: drop-shadow(0 2px 4px rgba(0, 108, 78, 0.15));
+}
+
+.admin-revenue-bar-wrap .admin-bar-rect {
+    filter: drop-shadow(0 2px 4px rgba(0, 108, 78, 0.15));
+}
